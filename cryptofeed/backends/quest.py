@@ -103,6 +103,7 @@ class CandlesQuest(QuestCallback, BackendCallback):
         timestamp_str = f',timestamp={int(timestamp * 1_000_000_000)}i' if timestamp is not None else ''
         trades = f',trades={data["trades"]},' if data['trades'] else ','
         update = f'{self.key}-{data["exchange"]},symbol={data["symbol"]},interval={data["interval"]} start={data["start"]},stop={data["stop"]}{trades}open={data["open"]},close={data["close"]},high={data["high"]},low={data["low"]},volume={data["volume"]}{timestamp_str},receipt_timestamp={int(data["receipt_timestamp"]) * 1_000_000}t {int(data["receipt_timestamp"] * 1_000_000_000)}'
+        print( update)
         await self.queue.put(update)
 
 
